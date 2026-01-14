@@ -1,0 +1,66 @@
+{
+  "name": "orqu-plugin-vscode",
+  "displayName": "orqu Chat",
+  "description": "orqu chat participant for VS Code Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "orqu",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onChatParticipant:orqu"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "orqu",
+        "name": "orqu",
+        "fullName": "orqu (Orchestrated Response for Quick Understanding)",
+        "description": "Multi-LLM orchestration for enhanced AI responses.",
+        "commands": [
+          { "name": "help", "description": "Show help and available commands" },
+          { "name": "version", "description": "Show extension version" },
+          { "name": "config", "description": "Configure API keys and preferences" },
+          { "name": "models", "description": "View available models and recommendations" },
+          { "name": "chain", "description": "Chain of Thought: Plan → Execute → Review" },
+          { "name": "debate", "description": "Debate: Propose ↔ Critique → Synthesize" },
+          { "name": "moe", "description": "Mixture of Experts: Router → Experts → Aggregate" },
+          { "name": "refine", "description": "Self-Refinement: Generate → Review → Iterate" }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "build:e2e": "tsc -p test/e2e/tsconfig.json",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm run build:e2e && node dist-test/e2e/runTest.js",
+    "test:e2e:ui": "playwright test",
+    "bump": "tsx scripts/bump.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^7.3.1",
+    "@typescript-eslint/parser": "^7.3.1",
+    "@vscode/test-electron": "^2.5.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vitest": "^0.4.1",
+    "playwright": "^1.54.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.4.2",
+    "vitest": "^4.0.17"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "openai": "^6.16.0"
+  }
+}
